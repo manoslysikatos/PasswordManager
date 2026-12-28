@@ -2,13 +2,12 @@ import { BadRequestException, ConflictException, Injectable, NotFoundException }
 import { AuditService } from '../audit/audit.service.js';
 import type { AuthUser } from '../common/auth.decorators.js';
 import { flagForRotation, isOrgAdmin, unreachableBy } from '../common/rotation.js';
+import { RANK } from '../common/credential-access.js';
 import { findManageableVault } from '../common/vault-access.js';
-import { type AccessLevel, Prisma } from '../generated/prisma/client.js';
+import { Prisma } from '../generated/prisma/client.js';
 import { KeysService } from '../keys/keys.service.js';
 import { PrismaService } from '../prisma/prisma.service.js';
 import type { CreateVaultDto, GrantRoleDto, RenameVaultDto, RoleAccessDto } from './dto.js';
-
-const RANK: Record<AccessLevel, number> = { OWNER: 3, EDITOR: 2, VIEWER: 1 };
 
 // A group is a SHARED vault. The policy part ("role X may use vault Y") lives in vault_role_grants;
 // the cryptographic part (the vault key locked for each member) in vault_keys, via KeysService.

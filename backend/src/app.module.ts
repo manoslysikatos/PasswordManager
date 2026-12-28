@@ -9,6 +9,7 @@ import { AppService } from './app.service.js';
 import { AuditModule } from './audit/audit.module.js';
 import { AuthGuard } from './auth/auth.guard.js';
 import { AuthModule } from './auth/auth.module.js';
+import { CredentialsModule } from './credentials/credentials.module.js';
 import { ACCESS_TTL_SECONDS } from './auth/cookies.js';
 import { RATE_LIMIT_MESSAGE, RATE_LIMIT_WINDOW_MS } from './common/rate-limit.js';
 import { validateEnv } from './config/env.validation.js';
@@ -46,6 +47,7 @@ import { VaultsModule } from './vaults/vaults.module.js';
     UsersModule,
     KeysModule,
     VaultsModule,
+    CredentialsModule,
   ],
   controllers: [AppController],
   providers: [
