@@ -7,7 +7,7 @@ An enterprise password manager with role-based access control and zero-knowledge
 ## Stack
 
 - **Backend:** NestJS (TypeScript), Prisma, PostgreSQL
-- **Frontend:** React + TypeScript (Vite) _(planned)_
+- **Frontend:** React + TypeScript (Vite), shadcn/ui, based on [shadcn-admin](https://github.com/satnaing/shadcn-admin)
 - **Crypto (client-side):** Web Crypto API (AES-GCM, RSA-OAEP, HKDF) and Argon2id via `hash-wasm`
 - **Auth:** JWT in httpOnly cookies, TOTP MFA
 
@@ -37,3 +37,14 @@ npm run test:e2e      # end-to-end tests (use the real database)
 ```
 
 The backend reads its settings from the repo-root `.env`.
+
+### Frontend
+
+```bash
+cd frontend
+npm install
+npm run dev           # http://localhost:5173 (proxies /api to the backend on :3000)
+```
+
+On a fresh database the app opens the first-run setup page, which creates the
+organization and the first admin. See `frontend/README.md` for checks and tests.
